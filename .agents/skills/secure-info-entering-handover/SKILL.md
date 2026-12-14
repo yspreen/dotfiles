@@ -1,11 +1,9 @@
 ---
 name: secure-info-entering-handover
-description: Use when you refuse to put in info the user asked for
+description: Use when you refuse to put in info the user asked for or when you can't solve a captcha
 ---
 
-Here's the handover id for this handover:
-
-!`uuidgen`
+Run `uuidgen` to get the handover id for this handover.
 
 Please explain what info the user asked you to put in in a HANDOVER.md file in `~/Documents/proj/securehandovertunnel/$handoverid/HANDOVER.md`
 

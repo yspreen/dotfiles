@@ -16,9 +16,7 @@ description: Turn a photo of a paper document (or the clipboard image) into a sm
 
 ## Run
 
-```sh
-swift ~/.claude/skills/scan-to-pdf/scan.swift <input-image> <output.pdf>
-```
+`swift ~/.agents/skills/scan-to-pdf/scan.swift <input-image> <output.pdf>`
 
 Requires `magick` on PATH (`brew install imagemagick`). Prints the OCR line count. First run compiles, takes ~30 s.
 

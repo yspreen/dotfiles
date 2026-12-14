@@ -17,8 +17,8 @@ Alignment transcribes **three 1-minute windows at ~10%, ~50% and ~80%** of the r
 
 ## Run
 
-```sh
-SK=~/.claude/skills/subtitles
+```
+SK=~/.agents/skills/subtitles
 M="$HOME/Library/Application Support/superwhisper/ggml-medium.bin"
 C=$TMPDIR/subs-cache   # transcripts, candidate subs, backups of replaced srt; reruns reuse it
 W=$HOME/.local/share/whisper-uv   # shared Python env, persistent (see below)

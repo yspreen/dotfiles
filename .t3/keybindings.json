@@ -1,5 +1,24 @@
 [
   {
+    "key": "escape",
+    "command": "thread.stop",
+    "when": "!terminalFocus && !previewFocus && (!editableFocus || (composerFocus && composerEmpty))"
+  },
+  {
+    "key": "mod+enter",
+    "command": "composer.sendAndNextThread",
+    "when": "composerFocus && !draftThreadRoute && !turnRunning"
+  },
+  {
+    "key": "ctrl+enter",
+    "command": "thread.steerQueuedMessage",
+    "when": "!terminalFocus && (!editableFocus || composerFocus) && (isMac || !composerFocus || composerEmpty)"
+  },
+  {
+    "key": "mod+alt+e",
+    "command": "rightPanel.toggleMaximized"
+  },
+  {
     "key": "ctrl+alt+[",
     "command": "terminal.previous",
     "when": "terminalFocus && !isMac"
