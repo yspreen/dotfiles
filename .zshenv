@@ -607,3 +607,11 @@ unfunction _zshenv_prepend_path _zshenv_append_path
 
 # asc must never read API keys from the login keychain: that raises a password dialog.
 export ASC_BYPASS_KEYCHAIN=1
+
+# ASCII BOAT SHELL INTEGRATION START boat
+case ":$PATH:" in
+  *":/Users/user/.ascii/bin:"*) ;;
+  *) PATH="/Users/user/.ascii/bin:$PATH" ;;
+esac
+export PATH
+# ASCII BOAT SHELL INTEGRATION END boat
