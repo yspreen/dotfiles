@@ -49,6 +49,9 @@ done
 say "App caches (only for apps that aren't running)"
 running Spotify.app || del ~/Library/Caches/com.spotify.client
 running CapCut.app || del ~/Movies/CapCut/User\ Data/Cache
+# CrossOver Metal shader cache: every gdk-run.exe run (macbox-gdk) adds a ~35 MB shard, ~6 GB/hour. Each run
+# makes its own shard, so shards older than an hour are safe to delete even while Wine is running.
+older "${CACHE}com.codeweavers.CrossOver.wineloader" -mindepth 2 -maxdepth 2 -mmin +60
 
 say "Temp files older than 3 days"
 older "$TMP" -mindepth 1 -maxdepth 1 \( -name 'maestro_*' -o -name 'bunx-*' \) -mtime +3
@@ -74,12 +77,12 @@ done
 older "$A" -mindepth 1 -maxdepth 1 -name 'diagnostic-candidates-*'
 older "$P" ~/.cache ~/Downloads \( -name '*.aab' -o -name '*.ipa' -o -name '*.xcarchive' \) -mtime +7 -prune
 
-say "iOS simulators (keeps only the newest runtime)"
+say "iOS simulators and runtimes (all of them)"
 if xcrun simctl list devices 2>/dev/null | grep -q Booted; then echo "  skipped: a simulator is booted"
 else
   xcrun simctl list devices -j | jq -r '.devices[][] | "\(.udid) \(.name)"' | while read -r id name; do
     echo "  delete sim $name"; [ $DRY = 1 ] || xcrun simctl delete "$id"; done
-  xcrun simctl runtime list -j | jq -r 'to_entries | sort_by(.value.version | split(".") | map(tonumber)) | .[:-1][] | "\(.key) \(.value.version)"' |
+  xcrun simctl runtime list -j | jq -r 'to_entries[] | "\(.key) \(.value.version)"' |
     while read -r id v; do echo "  delete runtime iOS $v"; [ $DRY = 1 ] || xcrun simctl runtime delete "$id"; done
 fi
 
@@ -98,6 +101,12 @@ for g in "$P"/*/.git; do
   [ "$(du -sk "$g" | cut -f1)" -gt 1048576 ] || continue
   echo "  git gc ${g/#$HOME/~} ($(du -sh "$g" | cut -f1))"; [ $DRY = 1 ] || git -C "${g%/.git}" gc --quiet
 done
+
+say "poo: everything nothing is using (its stale plan; .terraform folders are kept)"
+if command -v poo >/dev/null; then
+  { poo roots add "$P"; poo rules disable terraform.dir; poo scan; } >/dev/null 2>&1
+  if [ $DRY = 1 ]; then poo plan stale --text | head -3; else poo clean --plan stale -y --text | tail -3; fi
+else echo "  skipped: poo not installed (brew install morajabi/tap/poo)"; fi
 
 freed=$(( ($(avail) - start) / 1048576 ))
 say "Done. Freed ${freed}G, $(df -h /System/Volumes/Data | awk 'NR==2{print $4}') free."
