@@ -20,7 +20,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "/Users/user/dotfiles/.config/aerospace/launch-reminders-focused.sh",
+                    "shell_command": "/usr/bin/open -b com.apple.reminders",
                     "repeat": false
                   }
                 ],
@@ -470,36 +470,6 @@
                 "to": [
                   {
                     "consumer_key_code": "volume_increment"
-                  }
-                ],
-                "type": "basic"
-              }
-            ]
-          },
-          {
-            "description": "Change Command+Tab to Command+Option+Shift+Control+P",
-            "manipulators": [
-              {
-                "from": {
-                  "key_code": "tab",
-                  "modifiers": {
-                    "mandatory": [
-                      "command"
-                    ],
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "key_code": "p",
-                    "modifiers": [
-                      "command",
-                      "option",
-                      "shift",
-                      "control"
-                    ]
                   }
                 ],
                 "type": "basic"

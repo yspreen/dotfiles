@@ -384,7 +384,6 @@
         casks = [
           "fork"
           "orbstack"
-          "aerospace"
           "firefox"
           "iina"
           # "google-cloud-sdk"
@@ -452,7 +451,6 @@
           "zoom"
         ];
         taps = [
-          "nikitabobko/tap" # aerospace
           # "cargo-lambda/cargo-lambda"
           "pakerwreah/calendr"
           # "steipete/tap"

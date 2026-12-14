@@ -1,0 +1,51 @@
+{
+  "config": {
+    "groups": {
+      "A.title": "Browser",
+      "A": [
+        "com.google.Chrome",
+        "com.apple.Safari"
+      ],
+      "B": [
+        "com.t3tools.t3code"
+      ],
+      "C.title": "Editor",
+      "C": [
+        "dev.zed.Zed",
+        "com.microsoft.VSCode",
+        "com.todesktop.230313mzl4w4u92"
+      ],
+      "D": [
+        "notion.id"
+      ],
+      "E": [
+        "com.apple.MobileSMS",
+        "net.whatsapp.WhatsApp",
+        "ru.keepcoder.Telegram",
+        "com.tinyspeck.slackmacgap"
+      ],
+      "F": [
+        "com.DanPristupov.Fork"
+      ],
+      "G": [
+        "com.mitchellh.ghostty"
+      ],
+      "Q": [
+        "com.figma.Desktop"
+      ],
+      "R": [
+        "com.apple.Safari.WebApp.FC7A244C-1C78-4D1A-A28D-D4C8B18E89E7"
+      ],
+      "V": [
+        "com.spotify.client"
+      ],
+      "W": [
+        "com.apple.iCal"
+      ],
+      "X": [
+        "com.apple.dt.Xcode"
+      ]
+    },
+    "padding": 12
+  }
+}
