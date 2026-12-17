@@ -1,5 +1,35 @@
 [
   {
+    "key": "ctrl+shift+,",
+    "command": "composer.decreaseEffort",
+    "when": "!terminalFocus && !previewFocus && (!editableFocus || composerFocus)"
+  },
+  {
+    "key": "ctrl+shift+.",
+    "command": "composer.increaseEffort",
+    "when": "!terminalFocus && !previewFocus && (!editableFocus || composerFocus)"
+  },
+  {
+    "key": "ctrl+tab",
+    "command": "thread.recent.next",
+    "when": "isDesktop"
+  },
+  {
+    "key": "ctrl+shift+tab",
+    "command": "thread.recent.previous",
+    "when": "isDesktop"
+  },
+  {
+    "key": "mod+alt+3",
+    "command": "usage.period.month",
+    "when": "usagePageOpen && isMac"
+  },
+  {
+    "key": "mod+alt+4",
+    "command": "usage.period.quarter",
+    "when": "usagePageOpen && isMac"
+  },
+  {
     "key": "escape",
     "command": "thread.stop",
     "when": "!terminalFocus && !previewFocus && (!editableFocus || (composerFocus && composerEmpty))"
@@ -449,11 +479,11 @@
   {
     "key": "mod+shift+3",
     "command": "usage.period.month",
-    "when": "usagePageOpen"
+    "when": "usagePageOpen && !isMac"
   },
   {
     "key": "mod+shift+4",
     "command": "usage.period.quarter",
-    "when": "usagePageOpen"
+    "when": "usagePageOpen && !isMac"
   }
 ]
