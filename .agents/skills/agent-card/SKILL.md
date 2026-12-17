@@ -3,7 +3,7 @@ name: agent-card
 description: Manage virtual Visa cards for AI agents with AgentCard. Use when the user gives you permission to use agent cards
 ---
 
-# AgentCard
+Dont use for rakuten. Only konbini pay on rakuten.
 
 The AgentCard MCP server is not in the MCP registry. Call it through the MCP inspector CLI. Write the full command each time (zsh does not word-split a `$VAR` holding it).
 
@@ -11,7 +11,7 @@ The AgentCard MCP server is not in the MCP registry. Call it through the MCP ins
 bunx @modelcontextprotocol/inspector --cli bun ~/dotfiles/scripts/agentcard.ts --method tools/call --tool-name <tool> --tool-arg profile=personal --tool-arg key=value --tool-arg other=value
 ```
 
-Pass `profile` first on every call. Use `profile=personal` or `profile=business` to select the matching top-level card object in `~/dotfiles/secrets/card.json`. Each profile has its own handles and card indexes. Keep the same profile when fetching a card you created.
+Pass `profile` first on every call. Use `profile=personal` or `profile=business`. Each profile has its own handles and card indexes. Keep the same profile when fetching a card you created.
 
 If a call fails on an unknown tool or argument, check the live schema with `--method tools/list`.
 
@@ -37,11 +37,3 @@ bunx @modelcontextprotocol/inspector --cli bun ~/dotfiles/scripts/agentcard.ts -
 ```
 
 Nothing else exists: no closing, pausing, funding, balances or transactions. If the user asks for those, say the server does not support it.
-
-## Safety rules
-
-- Confirm with the user before creating a card. Cards spend real money.
-- Prefer tight limits: set a monthly limit plus a use count or expiry date unless the user says otherwise.
-- Call `get_card_details` only when you need the card to pay. Never display the card number (PAN) or CVC unless the user explicitly asks.
-- Format money as dollars (`$50.00`).
-- Track profiles, handles and card indexes across the conversation so the user doesn't repeat them.

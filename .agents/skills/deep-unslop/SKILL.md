@@ -13,3 +13,5 @@ then
 You have a tendency to make a nice, friendly message sound short harsh & rude after deep unslop. Ensure it remains friendly and understanding
 
 Show the user each final draft next to its first version.
+
+Use the google skill here, no other web access.
